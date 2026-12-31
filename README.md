@@ -25,8 +25,8 @@ Everything personal lives in `src/data/`. No component changes are needed.
 
 Profile statistics are counted from this data, so they stay accurate.
 
-The spider cursor (desktop only, off for reduced motion) is tuned by the constants at the top of
-`src/components/layout/CustomCursor.tsx`.
+The spider cursor follows the mouse or an active touch and is disabled for reduced motion.
+Tune the effect using the constants at the top of `src/components/layout/CustomCursor.tsx`.
 
 - **Photo:** replace `public/profile.jpg` (square).
 - **Screenshots:** add square images to `public/projects/` and list them in the post's `images`.

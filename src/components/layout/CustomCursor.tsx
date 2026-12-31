@@ -106,9 +106,9 @@ function drawSpider(
   }
 }
 
-/** Silk spiders that scuttle after the mouse. The native cursor stays visible. */
+/** Silk spiders that scuttle after the mouse or an active touch. */
 export function CustomCursor() {
-  const enabled = useMediaQuery("(pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const enabled = useMediaQuery("(prefers-reduced-motion: no-preference)");
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -119,6 +119,7 @@ export function CustomCursor() {
     let footholds: Point[] = [];
     let spiders: Spider[] = [];
     const pointer = { x: 0, y: 0 };
+    let touchId: number | null = null;
     let inside = false;
     let opacity = 0;
     let frame = 0;
@@ -142,7 +143,7 @@ export function CustomCursor() {
       ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
 
       if (opacity === 0 && !inside) {
-        frame = 0; // Stop drawing until the mouse comes back.
+        frame = 0;
         return;
       }
 
@@ -160,15 +161,15 @@ export function CustomCursor() {
       frame = requestAnimationFrame(render);
     };
 
-    const move = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
+    const follow = (event: Point) => {
+      pointer.x = event.x;
+      pointer.y = event.y;
       inside = true;
       if (!spiders.length) {
+        const offset = touchId === null ? 160 : 24;
         spiders = Array.from({ length: SPIDERS }, (_, i) => ({
-          x: pointer.x + (i ? 160 : -160),
-          y: pointer.y + 120,
+          x: pointer.x + (i ? offset : -offset),
+          y: pointer.y + (touchId === null ? 120 : 0),
           phase: (i / SPIDERS) * Math.PI * 2,
           grips: new Map(),
         }));
@@ -178,7 +179,31 @@ export function CustomCursor() {
         frame = requestAnimationFrame(render);
       }
     };
-    const leave = () => {
+    const move = (event: PointerEvent) => {
+      if (touchId !== null || event.pointerType === "touch") return;
+      follow({ x: event.clientX, y: event.clientY });
+    };
+    const leave = (event: PointerEvent) => {
+      if (touchId !== null || event.pointerType === "touch") return;
+      inside = false;
+    };
+
+    // Passive touch events keep tracking the finger during native scrolling.
+    const startTouch = (event: TouchEvent) => {
+      const touch = event.changedTouches.item(0);
+      if (touchId !== null || !touch) return;
+      touchId = touch.identifier;
+      spiders = [];
+      follow({ x: touch.clientX, y: touch.clientY });
+    };
+    const moveTouch = (event: TouchEvent) => {
+      if (touchId === null) return;
+      const touch = Array.from(event.changedTouches).find((item) => item.identifier === touchId);
+      if (touch) follow({ x: touch.clientX, y: touch.clientY });
+    };
+    const endTouch = (event: TouchEvent) => {
+      if (!Array.from(event.changedTouches).some((touch) => touch.identifier === touchId)) return;
+      touchId = null;
       inside = false;
     };
 
@@ -186,11 +211,20 @@ export function CustomCursor() {
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", move);
     document.documentElement.addEventListener("pointerleave", leave);
+    const touchOptions = { capture: true, passive: true };
+    window.addEventListener("touchstart", startTouch, touchOptions);
+    window.addEventListener("touchmove", moveTouch, touchOptions);
+    window.addEventListener("touchend", endTouch, touchOptions);
+    window.addEventListener("touchcancel", endTouch, touchOptions);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", leave);
+      window.removeEventListener("touchstart", startTouch, touchOptions);
+      window.removeEventListener("touchmove", moveTouch, touchOptions);
+      window.removeEventListener("touchend", endTouch, touchOptions);
+      window.removeEventListener("touchcancel", endTouch, touchOptions);
     };
   }, [enabled]);
 
