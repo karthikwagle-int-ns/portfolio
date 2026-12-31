@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <radialGradient id="g" cx="80%" cy="10%" r="100%">
+      <stop offset="0" stop-color="#7c2d12"/><stop offset="0.55" stop-color="#2a1208"/><stop offset="1" stop-color="#0c0a09"/>
+    </radialGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#g)"/>
+  <g fill="none" stroke="#fbbf24" stroke-opacity="0.16" stroke-width="2">
+    <circle cx="500" cy="400" r="320"/><circle cx="500" cy="400" r="270" stroke-dasharray="4 14"/><circle cx="500" cy="400" r="370" stroke-dasharray="2 22"/>
+  </g>
+  <circle cx="500" cy="400" r="230" fill="#14532d"/>
+  <circle cx="500" cy="400" r="204" fill="#166534"/>
+  <path d="M500 196 L500 604" stroke="#22c55e" stroke-opacity="0.35" stroke-width="5"/>
+  <circle cx="500" cy="420" r="72" fill="#fef3c7"/><circle cx="500" cy="420" r="52" fill="#fde68a"/>
+  <g stroke="#e7e5e4" stroke-width="6">
+    <circle cx="408" cy="316" r="44" fill="#b45309"/><circle cx="518" cy="282" r="44" fill="#dc2626"/>
+    <circle cx="614" cy="354" r="44" fill="#ca8a04"/><circle cx="390" cy="446" r="44" fill="#65a30d"/>
+    <circle cx="615" cy="484" r="44" fill="#ea580c"/>
+  </g>
+  <g text-anchor="middle" font-weight="700" fill="#fff7ed">
+    <text x="500" y="740" font-size="86">Vighneshwara</text>
+    <text x="500" y="826" font-size="86">Caterers</text>
+  </g>
+  <rect x="440" y="854" width="120" height="5" rx="2.5" fill="url(#a)"/>
+  <text x="500" y="915" text-anchor="middle" font-size="32" fill="#fed7aa">Bilingual catering platform</text>
+</svg>

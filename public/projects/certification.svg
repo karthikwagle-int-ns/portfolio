@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="0%" r="110%">
+      <stop offset="0" stop-color="#4c1d95"/><stop offset="0.55" stop-color="#1e1140"/><stop offset="1" stop-color="#0a0812"/>
+    </radialGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#g)"/>
+  <path d="M430 520 L370 700 L430 678 L462 735 L510 560 Z" fill="#7c3aed"/>
+  <path d="M570 520 L630 700 L570 678 L538 735 L490 560 Z" fill="#6d28d9"/>
+  <circle cx="500" cy="390" r="200" fill="url(#a)"/>
+  <circle cx="500" cy="390" r="165" fill="#1e1140"/>
+  <circle cx="500" cy="390" r="148" fill="none" stroke="#fbbf24" stroke-opacity="0.5" stroke-width="3" stroke-dasharray="6 10"/>
+  <path d="M430 390 L480 440 L578 336" fill="none" stroke="url(#a)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="500" y="820" text-anchor="middle" font-size="62" font-weight="700" fill="#faf5ff">3 Oracle Certifications</text>
+  <g text-anchor="middle" font-size="30" fill="#ddd6fe">
+    <text x="500" y="874">Generative AI Professional</text>
+    <text x="500" y="916">AI Foundations · Cloud Foundations</text>
+  </g>
+</svg>

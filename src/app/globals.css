@@ -1,26 +1,138 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-ink: #07070c;
+  --color-surface: #101018;
+  --color-muted: #a1a1b3;
+  --color-accent: #a78bfa;
+  --shadow-glow: 0 0 40px -10px rgb(139 92 246 / 0.55);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-ring: spin 6s linear infinite;
+  --animate-float: float 18s ease-in-out infinite;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @keyframes float {
+    50% {
+      transform: translate3d(24px, -32px, 0) rotate(6deg);
+    }
   }
 }
 
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: #f4f4f8;
+}
+
+::selection {
+  background: rgb(139 92 246 / 0.45);
+}
+
+@layer base {
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility glass {
+  background: rgb(255 255 255 / 0.045);
+  border: 1px solid rgb(255 255 255 / 0.09);
+  backdrop-filter: blur(16px);
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, #fbbf24, #f472b6 45%, #a78bfa);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility story-gradient {
+  background: conic-gradient(#f59e0b, #ec4899, #8b5cf6, #6366f1, #ec4899, #f59e0b);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Instagram-style header: avatar beside stats on phones, beside everything on wider screens. */
+.profile-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "title title"
+    "avatar stats"
+    "bio bio"
+    "actions actions";
+  gap: 1rem 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .profile-grid {
+    grid-template-columns: 13rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "avatar title actions"
+      "avatar stats stats"
+      "avatar bio bio";
+    align-content: start;
+    row-gap: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background: #fff;
+    color: #111;
+  }
 }

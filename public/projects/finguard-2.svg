@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="1000" height="1000" fill="#07131a"/>
+  <text x="90" y="130" font-size="44" font-weight="700" fill="#f0fdfa">Investigation workflow</text>
+  <text x="90" y="178" font-size="26" fill="#64748b">LangGraph multi-agent pipeline</text>
+  <path d="M140 270V830" stroke="#14b8a6" stroke-opacity="0.45" stroke-width="4" stroke-dasharray="8 10"/>
+  <g fill="#0f2430" stroke="#2dd4bf" stroke-opacity="0.25" stroke-width="2">
+    <rect x="200" y="225" width="710" height="100" rx="20"/>
+    <rect x="200" y="362" width="710" height="140" rx="20"/>
+    <rect x="200" y="539" width="710" height="100" rx="20"/>
+    <rect x="200" y="676" width="710" height="100" rx="20"/>
+    <rect x="200" y="813" width="710" height="100" rx="20"/>
+  </g>
+  <g fill="#14b8a6"><circle cx="140" cy="275" r="20"/><circle cx="140" cy="432" r="20"/><circle cx="140" cy="589" r="20"/><circle cx="140" cy="726" r="20"/><circle cx="140" cy="863" r="20"/></g>
+  <g font-size="32" font-weight="600" fill="#e2e8f0">
+    <text x="240" y="286">Load synthetic transaction alert</text>
+    <text x="240" y="414">Rule-based analysis</text>
+    <text x="240" y="600">Retrieve compliance policy snippets</text>
+    <text x="240" y="737">LLM risk summary + deterministic fallback</text>
+    <text x="240" y="874">Structured JSON report → human review</text>
+  </g>
+  <g font-size="21" fill="#fcd34d">
+    <rect x="240" y="440" width="184" height="40" rx="20" fill="#3b2f0b"/><text x="262" y="467">unusual_amount</text>
+    <rect x="440" y="440" width="184" height="40" rx="20" fill="#3b2f0b"/><text x="464" y="467">high_frequency</text>
+    <rect x="640" y="440" width="200" height="40" rx="20" fill="#3b2f0b"/><text x="662" y="467">new_beneficiary</text>
+  </g>
+</svg>

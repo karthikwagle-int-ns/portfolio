@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" font-family="Segoe UI, system-ui, sans-serif">
+  <rect width="1000" height="1000" fill="#140d09"/>
+  <rect x="90" y="90" width="820" height="820" rx="36" fill="#1f1510" stroke="#fbbf24" stroke-opacity="0.18" stroke-width="2"/>
+  <text x="140" y="175" font-size="44" font-weight="700" fill="#fff7ed">Build your menu</text>
+  <text x="140" y="220" font-size="26" fill="#a8a29e">Concept mock-up of the menu builder</text>
+  <g font-size="26" font-weight="600">
+    <rect x="140" y="260" width="150" height="62" rx="31" fill="#d97706"/><text x="215" y="300" text-anchor="middle" fill="#1c1007">Day 1</text>
+    <rect x="310" y="260" width="150" height="62" rx="31" fill="#2b1d16"/><text x="385" y="300" text-anchor="middle" fill="#d6d3d1">Day 2</text>
+    <rect x="480" y="260" width="150" height="62" rx="31" fill="#2b1d16"/><text x="555" y="300" text-anchor="middle" fill="#d6d3d1">Day 3</text>
+  </g>
+  <g fill="#2b1d16">
+    <rect x="140" y="360" width="720" height="110" rx="22"/><rect x="140" y="490" width="720" height="110" rx="22"/><rect x="140" y="620" width="720" height="110" rx="22"/>
+  </g>
+  <circle cx="200" cy="415" r="34" fill="#166534"/><circle cx="200" cy="545" r="34" fill="#9a3412"/><circle cx="200" cy="675" r="34" fill="#a16207"/>
+  <g fill="#a8a29e">
+    <rect x="260" y="392" width="240" height="18" rx="9"/><rect x="260" y="522" width="300" height="18" rx="9"/><rect x="260" y="652" width="200" height="18" rx="9"/>
+  </g>
+  <g fill="#57534e">
+    <rect x="260" y="426" width="160" height="14" rx="7"/><rect x="260" y="556" width="190" height="14" rx="7"/><rect x="260" y="686" width="140" height="14" rx="7"/>
+  </g>
+  <g fill="none" stroke="#fbbf24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M782 416l14 14 28-30M782 546l14 14 28-30"/><path d="M790 675h30M805 660v30"/>
+  </g>
+  <rect x="140" y="770" width="720" height="86" rx="20" fill="#d97706"/>
+  <text x="500" y="825" text-anchor="middle" font-size="30" font-weight="700" fill="#1c1007">Send event enquiry</text>
+</svg>

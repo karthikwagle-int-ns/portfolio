@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="10%" r="110%">
+      <stop offset="0" stop-color="#713f12"/><stop offset="0.55" stop-color="#271705"/><stop offset="1" stop-color="#0c0903"/>
+    </radialGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#ca8a04"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#g)"/>
+  <g fill="#fde68a" fill-opacity="0.55">
+    <circle cx="220" cy="210" r="8"/><circle cx="790" cy="170" r="11"/><circle cx="830" cy="420" r="6"/><circle cx="170" cy="470" r="6"/><circle cx="300" cy="110" r="5"/><circle cx="690" cy="96" r="5"/>
+  </g>
+  <path d="M350 240 H270 c0 110 40 165 120 175 M650 240 h80 c0 110-40 165-120 175" fill="none" stroke="url(#a)" stroke-width="30" stroke-linecap="round"/>
+  <path d="M340 190 H660 V330 C660 450 590 520 500 520 S340 450 340 330 Z" fill="url(#a)"/>
+  <path d="M470 510 h60 v80 h-60z" fill="#ca8a04"/>
+  <rect x="390" y="580" width="220" height="56" rx="14" fill="url(#a)"/>
+  <text x="500" y="392" text-anchor="middle" font-size="150" font-weight="800" fill="#422006">1</text>
+  <text x="500" y="755" text-anchor="middle" font-size="84" font-weight="700" fill="#fefce8">1st Place</text>
+  <text x="500" y="825" text-anchor="middle" font-size="36" fill="#fde68a">COMEDKARES Innovation Hub</text>
+  <text x="500" y="875" text-anchor="middle" font-size="30" fill="#d6d3d1">Social Innovation · 2024</text>
+</svg>

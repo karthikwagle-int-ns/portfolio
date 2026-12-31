@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Karthik Wagle · developer profile
 
-## Getting Started
+An Instagram-inspired portfolio built with Next.js, Tailwind CSS, Framer Motion and Lucide.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Update the content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Everything personal lives in `src/data/`. No component changes are needed.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| To change | Edit |
+| --- | --- |
+| Name, bio, links, resume | `src/data/profile.ts` |
+| Experience, education, certifications, achievements | `src/data/career.ts` |
+| Grid posts and projects | `src/data/posts.ts` |
+| Story cards (About Me) | `src/data/stories.ts` |
+| Skills | `src/data/skills.ts` (logos live in `public/skills/`, from [Devicon](https://devicon.dev), MIT) |
 
-## Learn More
+Profile statistics are counted from this data, so they stay accurate.
 
-To learn more about Next.js, take a look at the following resources:
+The spider cursor (desktop only, off for reduced motion) is tuned by the constants at the top of
+`src/components/layout/CustomCursor.tsx`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Photo:** replace `public/profile.jpg` (square).
+- **Screenshots:** add square images to `public/projects/` and list them in the post's `images`.
+  Remove the `art(...)` wrapper (use `shot(...)`) to drop the "Illustrative preview" badge.
+- **Resume PDF:** replace `public/Karthik-Wagle-Resume.pdf` (or change `resumeUrl`). The file is public,
+  including any phone number or address inside it.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Still to fill in
 
-## Deploy on Vercel
+- Vighneshwara Caterers and Civic Issue Reporting System: repository, live demo and real screenshots.
+- AI FinGuard: real screenshots.
+- Niveus Solutions: start date and what you work on.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Import the repository into [Vercel](https://vercel.com/new). The production URL is picked up
+automatically for SEO tags and the sitemap. For a custom domain or another host, set
+`NEXT_PUBLIC_SITE_URL` (for example `https://example.com`) before building.

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <radialGradient id="g" cx="20%" cy="0%" r="120%">
+      <stop offset="0" stop-color="#064e3b"/><stop offset="0.5" stop-color="#06231f"/><stop offset="1" stop-color="#050b0f"/>
+    </radialGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#g)"/>
+  <g stroke="#5eead4" stroke-opacity="0.08" stroke-width="1.5">
+    <path d="M0 200H1000M0 400H1000M0 600H1000M0 800H1000M200 0V1000M400 0V1000M600 0V1000M800 0V1000"/>
+  </g>
+  <path d="M500 170 L680 240 V410 C680 520 605 602 500 645 C395 602 320 520 320 410 V240 Z" fill="#0b3b37" stroke="url(#s)" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M400 440 L462 380 L510 418 L602 318" fill="none" stroke="url(#s)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="602" cy="318" r="20" fill="#ccfbf1"/>
+  <text x="500" y="775" text-anchor="middle" font-size="92" font-weight="700" fill="#f0fdfa">AI FinGuard</text>
+  <text x="500" y="842" text-anchor="middle" font-size="34" fill="#99f6e4">AML investigation assistant</text>
+</svg>
